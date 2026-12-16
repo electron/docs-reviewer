@@ -1,7 +1,7 @@
 # Node 24 + Yarn 4 probot app for ionic, from electron/ionic-kit's
 # templates/Dockerfile.node.
 
-FROM node:24-alpine AS build
+FROM node:24.24.0-alpine AS build
 WORKDIR /app
 RUN corepack enable
 COPY package.json yarn.lock .yarnrc.yml ./
@@ -11,7 +11,7 @@ COPY tsconfig.json ./
 COPY src/ ./src/
 RUN yarn build
 
-FROM node:24-alpine
+FROM node:24.24.0-alpine
 WORKDIR /app
 # Keep Corepack's Yarn download in the image (world-readable) rather than in
 # root's $HOME, so `yarn` in CMD starts as uid 1000 without fetching Yarn from
